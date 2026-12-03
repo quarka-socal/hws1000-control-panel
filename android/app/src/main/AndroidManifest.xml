@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+        BLE (Android 12+). Tarama konum bilgisi uretmez (neverForLocation):
+        konum izni istenmez. Cihaz reklamda servis UUID'si bildirmedigi icin
+        tarama filtresiz yapilir, cihaz adina ("HWS...") gore secilir.
+    -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-feature
+        android:name="android.hardware.bluetooth_le"
+        android:required="true" />
+
+    <!--
+        Kayit kesilmesin diye (Android plani 4.2):
+         - on plan servisi (connectedDevice): sureci canli tutar
+         - WAKE_LOCK: yalnizca kayit acikken islemciyi uyanik tutar
+         - pil optimizasyonu istisnasi: Doze ve arka plan baslatma yasaklari
+         - nobetci alarmi + BOOT_COMPLETED: oldurulen sureci geri getirir
+    -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!--
+        Nobetci tam zamanli alarm kurar: tam zamanli alarm, uygulama arka
+        plandayken on plan servisini yeniden baslatma hakki da verir (pil
+        istisnasi verilmemis olsa bile). Android 13+ USE_EXACT_ALARM kurulumda
+        verilir; 12'de SCHEDULE_EXACT_ALARM.
+    -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+
+    <!-- Honor/MagicOS "uygulama baslatma" ekranini acabilmek icin gorunurluk. -->
+    <queries>
+        <package android:name="com.hihonor.systemmanager" />
+        <package android:name="com.huawei.systemmanager" />
+    </queries>
+
+    <application
+        android:name=".Uygulama"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/veri_aktarimi"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Tema.HWS1000">
+
+        <activity
+            android:name=".AnaEtkinlik"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            BLE baglantisi istenirken ya da kayit acikken calisir. Gorev
+            listesinden kaldirilinca durmaz (stopWithTask=false).
+        -->
+        <service
+            android:name=".MerkezServisi"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice"
+            android:stopWithTask="false" />
+
+        <!-- Nobetci: alarm, telefon acilisi ve uygulama guncellemesi. -->
+        <receiver
+            android:name=".Nobetci"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Kayit dosyalarini paylasma (CSV, ham, GPX, GeoJSON). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.dosyalar"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/dosya_yollari" />
+        </provider>
+    </application>
+
+</manifest>

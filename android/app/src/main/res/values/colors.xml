@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Acilis penceresinin zemini: Compose ilk kareyi cizene kadar bu renk
+        gorunur. ui/theme/Color.kt icindeki KoyuPalet.zemin / AcikPalet.zemin
+        ile ayni tutulmalidir, yoksa uygulama acilirken renk sicramasi olur.
+    -->
+    <color name="zemin_koyu">#FF0A0F13</color>
+    <color name="zemin_acik">#FFF2F6F9</color>
+    <!-- Baslatici simgesinin zemini (uyarlanabilir simge). -->
+    <color name="ikon_zemin">#FF0A0F13</color>
+</resources>

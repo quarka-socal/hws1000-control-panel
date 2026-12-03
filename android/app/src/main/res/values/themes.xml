@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Yalnizca pencere zemini icindir: arayuzun tamamini Compose cizer
+        (ui/theme/Theme.kt). Burada tutulan tek sey, Compose ilk kareyi
+        cizene kadar gorunen renktir.
+
+        Iki bicim vardir cunku uygulamanin temasi KULLANICI SECIMIDIR, sistemin
+        acik/koyu ayari degil: values-night kullanilmaz. Manifest koyu olani
+        gosterir (varsayilan tema odur); kullanici acik temayi sectiyse
+        AnaEtkinlik super.onCreate'ten once acik olanina gecer ve Android 13+
+        sistem acilis ekranini da ayni temaya ayarlar.
+    -->
+    <style name="Tema.HWS1000" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/zemin_koyu</item>
+        <item name="android:windowSplashScreenBackground">@color/zemin_koyu</item>
+    </style>
+
+    <style name="Tema.HWS1000.Acik" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/zemin_acik</item>
+        <item name="android:windowSplashScreenBackground">@color/zemin_acik</item>
+    </style>
+</resources>

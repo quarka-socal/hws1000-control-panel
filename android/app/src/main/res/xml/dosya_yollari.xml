@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileProvider: yalnizca kayit klasoru ve disa aktarma onbellegi paylasilir. -->
+<paths>
+    <external-files-path name="kayitlar" path="kayitlar/" />
+    <files-path name="ic_kayitlar" path="kayitlar/" />
+    <cache-path name="disa" path="disa/" />
+</paths>

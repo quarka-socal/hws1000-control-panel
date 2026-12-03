@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Baslatici (kisayol) adi. Tek bir values/ klasoru vardir: ad her
+        telefonda aynidir ve Ingilizcedir. Arayuz dili uygulama icinden ayrica
+        secilir (sag ustteki secenek menusu).
+    -->
+    <string name="app_name">HWS1000 Control Panel</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- YALNIZCA debug derlemesi: emulatorde cihaz yokken veri yolunu denemek icin. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver
+            android:name=".DenemeAlicisi"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.quarka.hws1000.DENEME" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

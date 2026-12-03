@@ -1,0 +1,30 @@
+# Derleme çıktıları ve dağıtım dosyaları (GitHub "Releases" bölümünde yayımlanır)
+*.apk
+*.aab
+*.7z
+pc/cikti/
+pc/hws1000pc
+
+# Kişisel veriler ve yerel ayarlar
+kayitlar/
+ayarlar.json
+ayarlar.json.tmp
+android/local.properties
+android/keystore.properties
+*.jks
+*.keystore
+
+# Üreticiye ait belgeler depoya dahil edilmez
+*.pdf
+
+# Geliştirme sırasında kullanılan iç belgeler
+ANDROID_PLAN.md
+ARAYUZ_YONERGESI.md
+
+# Araç ve geliştirme ortamı dosyaları
+android/.gradle/
+android/.kotlin/
+android/.idea/
+android/build/
+android/app/build/
+.DS_Store

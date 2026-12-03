@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HWS1000 Control Panel</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230A0F13'/><path d='M5 20 Q10 11 16 16 Q22 21 27 11' stroke='%236FD3C7' stroke-width='2.6' fill='none' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="stil.css">
+<!--
+  Tema ve dil, sayfa ilk kez boyanmadan ONCE uygulanir (bloklayan betik;
+  program ayarlar.json'daki secimi yazar). Acik tema secildiyse sayfa
+  acilirken bir an bile koyu gorunmez.
+-->
+<script src="tema.js"></script>
+</head>
+<body>
+
+<!--
+  Ust serit TEK kok ogedir: satir ve alt cizgi ayni kutudadir. Soldan saga:
+  menu dugmesi, etkin rozetler, son olcum saati, secenek dugmesi. Icerigi
+  uygulama.js kurar (seridiCiz).
+-->
+<header id="serit">
+  <div id="serit-ic"></div>
+</header>
+
+<main id="icerik"></main>
+
+<nav id="sekmeler" class="gizli"></nav>
+
+<!-- Baglanti cekmecesi: sol ustteki menu dugmesiyle ya da baglanti koptugunda acilir. -->
+<div id="ortu" class="gizli">
+  <aside id="cekmece"></aside>
+</div>
+
+<!-- GNSS izi: Kayit sayfasindaki "Iz" dugmesiyle acilir. -->
+<div id="iz-ortu" class="pencere-ortu iz-ortu gizli"></div>
+
+<!-- Hakkinda ve kapatma onayi. -->
+<div id="pencere-ortu" class="pencere-ortu gizli"></div>
+
+<div id="bildirim" class="gizli" role="status"></div>
+<div id="kapandi" class="gizli"></div>
+
+<script type="module" src="uygulama.js"></script>
+</body>
+</html>
